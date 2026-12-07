@@ -1,6 +1,7 @@
 package com.example.student_management.service;
 
 import com.example.student_management.entity.Student;
+import com.example.student_management.exception.ResourceNotFoundException;
 import com.example.student_management.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,7 @@ public class StudentService {
     public Student getStudentById(Long id){
         return studentRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Student not found with ID: " + id));
+                        new ResourceNotFoundException("Student not found with ID: " + id));
     }
 
     // update Student

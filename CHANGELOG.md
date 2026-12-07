@@ -8,6 +8,25 @@ This file tracks completed project stages, including what was implemented and wh
 
 - Record upcoming features here when they are selected for development.
 
+## 2026-12-08
+
+### Implemented
+
+- Added student input validation for required names and department, email format and length, field lengths, and age range.
+- Added consistent REST error responses for validation failures, malformed JSON, missing students, and database constraint conflicts.
+- Added HTTP integration tests using an isolated H2 in-memory database, so the test suite does not require local MySQL credentials.
+- Added optional project-root `.env` loading for local credentials, an `.env.example` template, and setup guidance for local and deployed environments.
+
+### Learned
+
+- `@Valid` applies Bean Validation constraints to both create and update request bodies before the controller calls the service.
+- A global `@RestControllerAdvice` can map application and request errors to clear HTTP status codes and JSON responses.
+- H2 provides an isolated test database for HTTP tests while production continues to use MySQL.
+
+### Verification
+
+- `mvnw test`: 7 tests passed, 0 failures, 0 errors.
+
 ## 2026-12-07
 
 ### Implemented

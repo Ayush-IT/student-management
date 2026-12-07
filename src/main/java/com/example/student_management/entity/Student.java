@@ -2,6 +2,7 @@ package com.example.student_management.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "students")
@@ -11,18 +12,30 @@ public class Student {
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
+        @NotBlank(message = "First name is required")
+        @Size(max = 100, message = "First name must not exceed 100 characters")
         @Column(name = "first_name", nullable = false, length = 100)
         private String firstName;
 
+        @NotBlank(message = "Last name is required")
+        @Size(max = 100, message = "Last name must not exceed 100 characters")
         @Column(name = "last_name", nullable = false, length = 100)
         private String lastName;
 
+        @NotBlank(message = "Email is required")
+        @Email(message = "Please provide a valid email")
+        @Size(max = 150, message = "Email must not exceed 150 characters")
         @Column(nullable = false, unique = true, length = 150)
         private String email;
 
+        @NotNull(message = "Age is required")
+        @Min(value = 16, message = "Age must be at least 16")
+        @Max(value = 100, message = "Age cannot exceed 100")
         @Column(nullable = false)
         private Integer age;
 
+        @NotBlank(message = "Department is required")
+        @Size(max = 100, message = "Department must not exceed 100 characters")
         @Column(nullable = false, length = 100)
         private String department;
 
