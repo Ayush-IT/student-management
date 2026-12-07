@@ -2,6 +2,8 @@
 
 A Spring Boot REST API for creating, listing, retrieving, updating, and deleting student records. Student data is stored in MySQL through Spring Data JPA.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the feature branch, testing, and merge workflow, and [CHANGELOG.md](CHANGELOG.md) for implementation stages and learnings.
+
 ## Requirements
 
 - Java 21
