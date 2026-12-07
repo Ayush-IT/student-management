@@ -3,6 +3,7 @@ package com.example.student_management.controller;
 
 import com.example.student_management.entity.Student;
 import com.example.student_management.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,9 @@ public class StudentController {
     //Add Student
 
     @PostMapping
-    public ResponseEntity<Student> addStudent(@RequestBody Student student){
+    public ResponseEntity<Student> addStudent(
+            @Valid @RequestBody Student student){
+
         Student savedStudent = studentService.addStudent(student);
 
         return new ResponseEntity<>(savedStudent, HttpStatus.CREATED);
@@ -47,7 +50,7 @@ public class StudentController {
     //Update Student
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(@PathVariable Long id,
-                                                 @RequestBody Student student){
+                                                 @Valid @RequestBody Student student){
        Student updatedStudent = studentService.updateStudent(id, student);
 
        return ResponseEntity.ok(updatedStudent);
