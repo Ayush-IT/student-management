@@ -1,6 +1,8 @@
 package com.example.student_management.controller;
 
 
+import com.example.student_management.dto.StudentRequest;
+import com.example.student_management.dto.StudentResponse;
 import com.example.student_management.entity.Student;
 import com.example.student_management.service.StudentService;
 import jakarta.validation.Valid;
@@ -20,45 +22,90 @@ public class StudentController {
         this.studentService = studentService;
     }
 
+    private Student toEntity(StudentRequest request) {
+
+        Student student = new Student();
+
+        student.setFirstName(request.getFirstName());
+        student.setLastName(request.getLastName());
+        student.setEmail(request.getEmail());
+        student.setAge(request.getAge());
+        student.setDepartment(request.getDepartment());
+
+        return student;
+    }
+
+
+    private StudentResponse toResponse(Student student) {
+
+        return new StudentResponse(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
+                student.getAge(),
+                student.getDepartment()
+        );
+    }
+
+
     //Add Student
 
     @PostMapping
-    public ResponseEntity<Student> addStudent(
-            @Valid @RequestBody Student student){
+    public ResponseEntity<StudentResponse> addStudent(
+            @Valid @RequestBody StudentRequest request) {
 
-        Student savedStudent = studentService.addStudent(student);
+        Student student = toEntity(request);
 
-        return new ResponseEntity<>(savedStudent, HttpStatus.CREATED);
+        Student savedStudent =
+                studentService.addStudent(student);
+
+        return new ResponseEntity<>(
+                toResponse(savedStudent),
+                HttpStatus.CREATED
+        );
     }
 
     //Get ALl students
     @GetMapping
-    public ResponseEntity<List<Student>> getAllStudents(){
-        List<Student> students =  studentService.getAllStudents();
+    public ResponseEntity<List<StudentResponse>> getAllStudents() {
+
+        List<StudentResponse> students =
+                studentService.getAllStudents()
+                        .stream()
+                        .map(this::toResponse)
+                        .toList();
 
         return ResponseEntity.ok(students);
     }
 
     //Get Student By ID
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudentById(@PathVariable Long id){
-      Student student = studentService.getStudentById(id);
+    public ResponseEntity<StudentResponse> getStudentById(
+            @PathVariable Long id) {
 
-      return ResponseEntity.ok(student);
+        Student student = studentService.getStudentById(id);
+
+        return ResponseEntity.ok(toResponse(student));
     }
 
     //Update Student
     @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id,
-                                                 @Valid @RequestBody Student student){
-       Student updatedStudent = studentService.updateStudent(id, student);
+    public ResponseEntity<StudentResponse> updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody StudentRequest request) {
 
-       return ResponseEntity.ok(updatedStudent);
+        Student updatedStudent =
+                studentService.updateStudent(id, toEntity(request));
+
+        return ResponseEntity.ok(toResponse(updatedStudent));
     }
 
     //Delete Student
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteStudent(@PathVariable Long id){
+    public ResponseEntity<Void> deleteStudent(
+            @PathVariable Long id) {
+
         studentService.deleteStudent(id);
 
         return ResponseEntity.noContent().build();
