@@ -27,6 +27,23 @@ This file tracks completed project stages, including what was implemented and wh
 
 - `mvnw test`: 7 tests passed, 0 failures, 0 errors.
 
+## 2026-12-08 — Student DTOs
+
+### Implemented
+
+- Added `StudentRequest` and `StudentResponse` DTOs for the REST API.
+- Updated create, list, get, and update endpoints to accept or return DTOs, keeping the JPA entity out of API responses.
+- Moved request validation to `StudentRequest`, including limits matching the database column sizes.
+
+### Learned
+
+- Request and response DTOs separate the API contract from the persistence entity.
+- Mapping at the controller boundary lets the service continue to operate on JPA entities while API clients exchange DTOs.
+
+### Verification
+
+- Tests not run, as requested.
+
 ## 2026-12-07
 
 ### Implemented
